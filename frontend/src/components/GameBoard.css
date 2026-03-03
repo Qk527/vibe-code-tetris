@@ -1,0 +1,99 @@
+.game-board-container {
+  position: relative;
+  display: inline-block;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(10, 30px);
+  grid-template-rows: repeat(20, 30px);
+  gap: 1px;
+  background-color: #1a1a1a;
+  border: 3px solid #333;
+  padding: 2px;
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+}
+
+.cell.empty {
+  background-color: #0a0a0a;
+}
+
+/* Tetromino color palette - Requirements: 10.2, 10.3, 10.5 */
+/* Color 1: I piece - Cyan */
+.cell.color-1 {
+  background-color: #00f0f0;
+  border-color: #00d0d0;
+}
+
+/* Color 2: O piece - Yellow */
+.cell.color-2 {
+  background-color: #f0f000;
+  border-color: #d0d000;
+}
+
+/* Color 3: T piece - Purple */
+.cell.color-3 {
+  background-color: #a000f0;
+  border-color: #8000d0;
+}
+
+/* Color 4: S piece - Green */
+.cell.color-4 {
+  background-color: #00f000;
+  border-color: #00d000;
+}
+
+/* Color 5: Z piece - Red */
+.cell.color-5 {
+  background-color: #f00000;
+  border-color: #d00000;
+}
+
+/* Color 6: J piece - Blue */
+.cell.color-6 {
+  background-color: #0000f0;
+  border-color: #0000d0;
+}
+
+/* Color 7: L piece - Orange */
+.cell.color-7 {
+  background-color: #f0a000;
+  border-color: #d08000;
+}
+
+/* Game over overlay - Requirement: 10.5 */
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #333;
+}
+
+.game-over-message {
+  font-size: 36px;
+  font-weight: bold;
+  color: #f00000;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
